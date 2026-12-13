@@ -15,4 +15,11 @@ class Stock {
 
   double get changePercent =>
       previousClosePaise == 0 ? 0 : changePaise * 100 / previousClosePaise;
+
+  Stock copyWith({int? pricePaise}) => Stock(
+        symbol: symbol,
+        name: name,
+        pricePaise: pricePaise ?? this.pricePaise,
+        previousClosePaise: previousClosePaise,
+      );
 }

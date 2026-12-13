@@ -1,10 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-import 'features/stocks/presentation/screens/stocks_screen.dart';
+import 'app/home_shell.dart';
+import 'core/storage/shared_prefs_provider.dart';
 
-void main() {
-  runApp(const ProviderScope(child: TradingApp()));
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final prefs = await SharedPreferences.getInstance();
+
+  runApp(
+    ProviderScope(
+      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+      child: const TradingApp(),
+    ),
+  );
 }
 
 class TradingApp extends StatelessWidget {
@@ -20,7 +30,7 @@ class TradingApp extends StatelessWidget {
         brightness: Brightness.dark,
         colorSchemeSeed: Colors.blue,
       ),
-      home: const StocksScreen(),
+      home: const HomeShell(),
     );
   }
 }

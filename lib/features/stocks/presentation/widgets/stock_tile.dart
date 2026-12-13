@@ -4,9 +4,11 @@ import 'package:trade_app_task/core/utils/price_formatter.dart';
 import 'package:trade_app_task/features/stocks/domain/entities/stock.dart';
 
 class StockTile extends StatelessWidget {
-  const StockTile({super.key, required this.stock});
+  const StockTile({super.key, required this.stock, this.leading, this.onTap});
 
   final Stock stock;
+  final Widget? leading;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -14,6 +16,8 @@ class StockTile extends StatelessWidget {
     final color = AppColors.forChange(change);
 
     return ListTile(
+      onTap: onTap,
+      leading: leading,
       title: Text(
         stock.symbol,
         style: const TextStyle(fontWeight: FontWeight.w600),
