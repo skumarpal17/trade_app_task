@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:trade_app_task/core/theme/app_colors.dart';
 import 'package:trade_app_task/core/utils/price_formatter.dart';
 import 'package:trade_app_task/features/stocks/domain/entities/stock.dart';
+import 'package:trade_app_task/features/stocks/presentation/widgets/price_flash.dart';
 
 class StockTile extends StatelessWidget {
   const StockTile({super.key, required this.stock, this.leading, this.onTap});
@@ -23,20 +24,26 @@ class StockTile extends StatelessWidget {
         style: const TextStyle(fontWeight: FontWeight.w600),
       ),
       subtitle: Text(stock.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-      trailing: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Text(
-            formatPaise(stock.pricePaise),
-            style: AppColors.numeric.copyWith(fontWeight: FontWeight.w600),
+      trailing: PriceFlash(
+        value: stock.pricePaise,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                formatPaise(stock.pricePaise),
+                style: AppColors.numeric.copyWith(fontWeight: FontWeight.w600),
+              ),
+              Text(
+                '${formatPaise(change, signed: true)} '
+                '(${formatPercent(stock.changePercent)})',
+                style: AppColors.numeric.copyWith(color: color, fontSize: 12),
+              ),
+            ],
           ),
-          Text(
-            '${formatPaise(change, signed: true)} '
-            '(${formatPercent(stock.changePercent)})',
-            style: AppColors.numeric.copyWith(color: color, fontSize: 12),
-          ),
-        ],
+        ),
       ),
     );
   }

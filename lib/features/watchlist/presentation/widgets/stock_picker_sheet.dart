@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:trade_app_task/features/stocks/presentation/providers/stock_providers.dart';
+import 'package:trade_app_task/core/market_data/presentation/providers/market_data_providers.dart';
 import 'package:trade_app_task/features/watchlist/presentation/providers/watchlist_providers.dart';
 
 Future<void> showStockPicker(BuildContext context, {required String watchlistId}) {

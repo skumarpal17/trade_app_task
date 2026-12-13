@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:trade_app_task/features/stocks/presentation/screens/stocks_screen.dart';
+import 'package:trade_app_task/features/markets/presentation/screens/markets_screen.dart';
+import 'package:trade_app_task/features/orders/presentation/widgets/order_ticket_sheet.dart';
 import 'package:trade_app_task/features/watchlist/presentation/screens/watchlist_screen.dart';
 
 class HomeShell extends StatefulWidget {
@@ -12,12 +13,17 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
 
+  void _openOrderTicket(String symbol) => showOrderTicket(context, symbol: symbol);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: IndexedStack(
         index: _index,
-        children: const [WatchlistScreen(), StocksScreen()],
+        children: [
+          WatchlistScreen(onStockTap: _openOrderTicket),
+          MarketsScreen(onStockTap: _openOrderTicket),
+        ],
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
@@ -30,7 +36,7 @@ class _HomeShellState extends State<HomeShell> {
           ),
           NavigationDestination(
             icon: Icon(Icons.show_chart),
-            label: 'Stocks',
+            label: 'Markets',
           ),
         ],
       ),

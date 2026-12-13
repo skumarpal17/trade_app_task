@@ -1,3 +1,4 @@
+import 'package:trade_app_task/features/stocks/domain/entities/price_tick.dart';
 import 'package:trade_app_task/features/stocks/domain/repositories/stock_repository.dart';
 
 class WatchPriceTicks {
@@ -5,5 +6,5 @@ class WatchPriceTicks {
 
   final StockRepository _repository;
 
-  Stream<Map<String, int>> call() => _repository.watchPriceTicks();
+  Stream<PriceTick> call() => _repository.watchPriceTicks();
 }

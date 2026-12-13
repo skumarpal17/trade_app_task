@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:trade_app_task/core/market_data/presentation/providers/market_data_providers.dart';
 import 'package:trade_app_task/core/theme/app_colors.dart';
 import 'package:trade_app_task/core/utils/price_formatter.dart';
-import 'package:trade_app_task/features/stocks/presentation/providers/stock_providers.dart';
-
-enum OrderSide { buy, sell }
+import 'package:trade_app_task/features/orders/domain/entities/order_side.dart';
 
 Future<void> showOrderTicket(
   BuildContext context, {
@@ -74,7 +73,6 @@ class _OrderTicketSheetState extends ConsumerState<OrderTicketSheet> {
     final textTheme = Theme.of(context).textTheme;
 
     return Padding(
-      // Keyboard khulne par sheet upar shift ho.
       padding: EdgeInsets.only(
         left: 16,
         right: 16,

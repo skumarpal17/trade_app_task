@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:trade_app_task/core/market_data/presentation/widgets/live_stock_tile.dart';
 import 'package:trade_app_task/core/theme/app_colors.dart';
-import 'package:trade_app_task/features/orders/presentation/widgets/order_ticket_sheet.dart';
-import 'package:trade_app_task/features/stocks/presentation/widgets/live_stock_tile.dart';
 import 'package:trade_app_task/features/watchlist/domain/entities/watchlist.dart';
 import 'package:trade_app_task/features/watchlist/presentation/providers/watchlist_providers.dart';
 import 'package:trade_app_task/features/watchlist/presentation/widgets/stock_picker_sheet.dart';
@@ -12,7 +11,9 @@ import 'package:trade_app_task/features/watchlist/presentation/widgets/watchlist
 enum _MenuAction { create, rename, delete }
 
 class WatchlistScreen extends ConsumerWidget {
-  const WatchlistScreen({super.key});
+  const WatchlistScreen({super.key, required this.onStockTap});
+
+  final ValueChanged<String> onStockTap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -68,7 +69,7 @@ class WatchlistScreen extends ConsumerWidget {
                   onAction: () =>
                       showStockPicker(context, watchlistId: selected.id),
                 )
-              : _WatchlistStocks(watchlist: selected),
+              : _WatchlistStocks(watchlist: selected, onStockTap: onStockTap),
       floatingActionButton: selected == null
           ? null
           : FloatingActionButton.extended(
@@ -150,9 +151,10 @@ class WatchlistScreen extends ConsumerWidget {
 }
 
 class _WatchlistStocks extends ConsumerWidget {
-  const _WatchlistStocks({required this.watchlist});
+  const _WatchlistStocks({required this.watchlist, required this.onStockTap});
 
   final Watchlist watchlist;
+  final ValueChanged<String> onStockTap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -198,7 +200,7 @@ class _WatchlistStocks extends ConsumerWidget {
               index: index,
               child: const Icon(Icons.drag_handle),
             ),
-            onTap: () => showOrderTicket(context, symbol: symbol),
+            onTap: () => onStockTap(symbol),
           ),
         );
       },
