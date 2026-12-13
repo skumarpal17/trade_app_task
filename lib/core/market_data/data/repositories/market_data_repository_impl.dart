@@ -22,6 +22,9 @@ class MarketDataRepositoryImpl implements MarketDataRepository {
   Stream<PriceTick> watchPriceTicks() => _feed.ticks;
 
   @override
+  int? getLastTradedPrice(String symbol) => _feed.priceOf(symbol);
+
+  @override
   void setTickRate(double ticksPerSecondPerStock) =>
       _feed.setTicksPerSecond(ticksPerSecondPerStock);
 }

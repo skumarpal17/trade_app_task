@@ -6,5 +6,7 @@ abstract class MarketDataRepository {
 
   Stream<PriceTick> watchPriceTicks();
 
+  int? getLastTradedPrice(String symbol);
+
   void setTickRate(double ticksPerSecondPerStock);
 }

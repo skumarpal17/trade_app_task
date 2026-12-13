@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:trade_app_task/features/markets/presentation/screens/markets_screen.dart';
-import 'package:trade_app_task/features/orders/presentation/widgets/order_ticket_sheet.dart';
+import 'package:trade_app_task/features/trading/presentation/screens/portfolio_screen.dart';
+import 'package:trade_app_task/features/trading/presentation/widgets/order_ticket_sheet.dart';
 import 'package:trade_app_task/features/watchlist/presentation/screens/watchlist_screen.dart';
 
 class HomeShell extends StatefulWidget {
@@ -23,6 +24,7 @@ class _HomeShellState extends State<HomeShell> {
         children: [
           WatchlistScreen(onStockTap: _openOrderTicket),
           MarketsScreen(onStockTap: _openOrderTicket),
+          const PortfolioScreen(),
         ],
       ),
       bottomNavigationBar: NavigationBar(
@@ -37,6 +39,11 @@ class _HomeShellState extends State<HomeShell> {
           NavigationDestination(
             icon: Icon(Icons.show_chart),
             label: 'Markets',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.account_balance_wallet_outlined),
+            selectedIcon: Icon(Icons.account_balance_wallet),
+            label: 'Portfolio',
           ),
         ],
       ),
